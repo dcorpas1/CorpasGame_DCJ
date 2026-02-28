@@ -1,20 +1,44 @@
-Corpas Game - Hamburguesa Attack
-Lo he hecho con libGDX y Kotlin.
+**_Corpas Game - Hamburguesa Attack DCJ_**
 
-**¿De qué va?**
+Lo he desarrollado con libGDX y Kotlin.
 
-Mueves mi cara por la base de la pantalla para comerte las hamburguesas que caen. Cada bocado suma un punto y hace que caigan más rápido.
 
-**Aspectos Técnicos**
+**1. Introducción**
 
- Lo he desarrollado aplicando los estándares vistos en clase (basado en Code & Coke / Resuacode):
+Nombre del juego: Corpas Game - Hamburguesa Attack.
 
-Arquitectura limpia: Separado en MenuScreen y GameScreen mediante la clase Game.
 
-Pantalla adaptativa: Uso de OrthographicCamera y FitViewport. Redimensiona la ventana lo que quieras, nada se deforma.
+Temática: Es un arcade donde controlo a mi propio personaje (mi cara) en la parte inferior de la pantalla.
 
-Hitboxes: Las colisiones AABB (overlaps()) usan rectángulos invisibles más pequeños que las imágenes. Tiene que acercarse mucho para hacer la accion de comer.
 
-Texto:  Para el texto he usado el BitmapFont por defecto, escalado a propósito para conseguir ese rollo pixelado de los 90.
+Objetivo: El jugador debe moverse lateralmente para comer las hamburguesas que caen del cielo. 
+Cada acierto suma un punto y aumenta la velocidad de caída, pero si una hamburguesa toca el suelo, se pierde una de las 3 vidas disponibles.
 
-memoria: Liberación de GPU y RAM usando dispose() al cerrar las pantallas.
+
+2. Desarrollo
+
+**Lógica:**
+
+
+Movimiento: He aplicado el uso de Delta Time para que el desplazamiento sea fluido e independiente de la potencia del ordenador.
+
+
+Colisiones: Utilizo un sistema de colisiones basado en rectángulos (AABB) mediante la función overlaps() de libGDX.
+
+
+Generación: Los elementos aparecen en posiciones X aleatorias en la parte superior para asegurar que cada partida sea distinta.
+
+
+**Estructura del juego:**
+
+
+Clases utilizadas: He estructurado el código siguiendo el patrón de diseño de los apuntes (Game + Screen).
+
+
+Pantallas: El juego cuenta con tres pantallas diferenciadas: MenuScreen (instrucciones), GameScreen (la acción principal) y GameOverScreen (resultado final y reinicio).
+
+3. Conclusiones
+Tras el desarrollo, la lección más importante ha sido comprender la diferencia entre la representación gráfica y la lógica. 
+Mientras que gráficamente las imágenes ocupan un espacio grande para que se vean bien, la lógica de colisión (el Rectangle) 
+debe ser más pequeña y estar centrada. Esto evita que el juego detecte un choque y obliga a que los objetos se toquen visualmente, 
+mejorando mucho la experiencia del jugador.
